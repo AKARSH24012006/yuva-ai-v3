@@ -1,0 +1,29 @@
+
+# DB / ML artifacts
+# Env
+# IDE
+# Logs
+# Node
+# OS
+# Python
+*.egg-info/
+*.env.local
+*.log
+*.pyc
+*.sqlite3
+.DS_Store
+.env
+.idea/
+.venv/
+.vite/
+.vscode/
+__pycache__/
+chroma_data/
+dist/
+mlruns/
+models/*.joblib
+node_modules/
+# Backend environment
+backend/.env
+backend/chroma_data/
+backend/__pycache__/

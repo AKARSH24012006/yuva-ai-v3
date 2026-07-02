@@ -1,0 +1,54 @@
+# Verified against Python 3.13 / Windows (win_amd64, cp313) by resolving
+# this exact file's full dependency tree (including transitive deps) using:
+#   pip download -r requirements.txt --platform win_amd64 \
+#       --python-version 3.13 --implementation cp --abi cp313 --only-binary=:all:
+# This checks real wheel availability, not just version pins — see
+# docs/PYTHON_313_WINDOWS_COMPATIBILITY.md for the full methodology, every
+# change made, and why each one was necessary.
+fastapi==0.138.2
+uvicorn[standard]==0.30.6
+pydantic==2.13.4
+pydantic-settings==2.14.2
+sqlalchemy==2.0.51
+alembic==1.18.5
+asyncpg==0.31.0
+psycopg2-binary==2.9.12
+redis==5.0.8
+celery==5.4.0
+python-jose[cryptography]==3.5.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-multipart==0.0.9
+httpx==0.28.1
+email-validator==2.2.0
+openai==1.109.1
+anthropic==0.113.0
+langgraph==1.2.7
+chromadb==1.5.9
+numpy==2.2.6
+scikit-learn==1.5.2
+pandas==2.2.3
+pytest==8.3.3
+pytest-asyncio==0.24.0
+structlog==24.4.0
+rank_bm25==0.2.2
+joblib==1.5.3
+prometheus-fastapi-instrumentator==8.0.2
+
+# --- Declared in the architecture but NOT yet exercised by a passing test
+# in this codebase (Phase 4+ ML work). Installing these is expected to need
+# a compatibility pass — treat as declared intent, not verified, unlike
+# everything above this line.
+#
+# NOTE: langchain / langchain-openai / langchain-anthropic are intentionally
+# NOT listed here. Nothing in this codebase imports them — the LLM client
+# (app/services/llm_client.py) calls the OpenAI/Anthropic SDKs directly, and
+# RAG (app/ml/rag/) calls ChromaDB directly. They also genuinely conflict
+# with the pinned langgraph version (langgraph>=1.x requires
+# langchain-core>=1.4.7; langchain==0.3.x caps langchain-core<0.4). If a
+# future agent needs LangChain's chain/prompt abstractions specifically,
+# pull it in then and re-resolve against whatever langgraph is current.
+sentence-transformers==3.1.1
+xgboost==2.1.1
+lightgbm==4.5.0
+mlflow==2.18.0
